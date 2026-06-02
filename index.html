@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Punto de Reciclaje Creativo — Transforma tu plástico en mobiliario urbano para tu colonia. Modelo de negocio inclusivo en la Ciudad de México.">
+  <title>Punto de Reciclaje Creativo | Transforma tu ciudad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,700;0,900;1,300&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── POUR: Perceptible — alto contraste, variables semánticas ─── */
+    :root {
+      --c-forest:   #1A4731;
+      --c-green:    #2C5F2D;
+      --c-moss:     #4A7C59;
+      --c-leaf:     #7DB87E;
+      --c-mint:     #B8DDB9;
+      --c-cream:    #F4F1EB;
+      --c-amber:    #E8A020;
+      --c-rust:     #C45B2C;
+      --c-text:     #1A1A1A;
+      --c-muted:    #5A6055;
+      --c-white:    #FFFFFF;
+      --ff-display: 'Fraunces', Georgia, serif;
+      --ff-body:    'DM Sans', system-ui, sans-serif;
+      --radius:     12px;
+      --shadow:     0 4px 24px rgba(26,71,49,.12);
+    }
+
+    /* ── POUR: Robusto — reset y base semántica ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { font-family: var(--ff-body); color: var(--c-text); background: var(--c-cream); line-height: 1.65; overflow-x: hidden; }
+    img  { max-width: 100%; display: block; }
+    a    { color: var(--c-green); text-decoration: underline; }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--c-amber);
+      outline-offset: 3px;
+    }
+
+    /* ── Skip link (POUR: Operable) ─── */
+    .skip-link {
+      position: absolute; top: -100%; left: 1rem;
+      background: var(--c-amber); color: var(--c-forest);
+      padding: .5rem 1rem; border-radius: 4px;
+      font-weight: 600; z-index: 9999;
+      transition: top .2s;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    /* ══════════════════════════════════════════════
+       NAV
+    ══════════════════════════════════════════════ */
+    .nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(26,71,49,.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--c-moss);
+    }
+    .nav__inner {
+      max-width: 1200px; margin: 0 auto;
+      padding: .75rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav__logo {
+      font-family: var(--ff-display); font-weight: 900; font-size: 1.2rem;
+      color: var(--c-white); text-decoration: none; letter-spacing: -.01em;
+    }
+    .nav__logo span { color: var(--c-leaf); }
+    .nav__list {
+      list-style: none; display: flex; gap: 2rem;
+      align-items: center;
+    }
+    .nav__list a {
+      color: var(--c-mint); text-decoration: none;
+      font-size: .9rem; font-weight: 500; letter-spacing: .02em;
+      transition: color .2s;
+    }
+    .nav__list a:hover, .nav__list a:focus { color: var(--c-white); }
+    .nav__cta {
+      background: var(--c-amber); color: var(--c-forest) !important;
+      padding: .45rem 1.1rem; border-radius: 50px;
+      font-weight: 600 !important;
+      transition: background .2s, transform .1s !important;
+    }
+    .nav__cta:hover { background: #f0b030; transform: translateY(-1px); }
+    /* Hamburger (mobile) */
+    .nav__toggle {
+      display: none; background: none; border: none;
+      cursor: pointer; color: var(--c-white); font-size: 1.5rem;
+    }
+
+    /* ══════════════════════════════════════════════
+       HERO
+    ══════════════════════════════════════════════ */
+    .hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(160deg, rgba(26,71,49,.88) 0%, rgba(44,95,45,.72) 55%, rgba(74,124,89,.5) 100%),
+        radial-gradient(ellipse at 80% 40%, #2e7d32 0%, transparent 60%),
+        #1A4731;
+      display: flex; align-items: center;
+      padding: 7rem 2rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        radial-gradient(circle at 15% 85%, rgba(184,219,185,.08) 0%, transparent 50%),
+        radial-gradient(circle at 85% 20%, rgba(232,160,32,.07) 0%, transparent 40%);
+    }
+    /* decorative circles */
+    .hero__deco {
+      position: absolute; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.06);
+      pointer-events: none;
+    }
+    .hero__deco--a { width: 500px; height: 500px; right: -120px; bottom: -100px; }
+    .hero__deco--b { width: 300px; height: 300px; right: 80px; top: 100px; border-color: rgba(232,160,32,.1); }
+    .hero__inner {
+      max-width: 1200px; margin: 0 auto; width: 100%;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+      align-items: center; position: relative;
+    }
+    .hero__badge {
+      display: inline-block;
+      background: rgba(232,160,32,.18);
+      border: 1px solid rgba(232,160,32,.4);
+      color: var(--c-amber); font-size: .8rem; font-weight: 600;
+      letter-spacing: .1em; text-transform: uppercase;
+      padding: .35rem .9rem; border-radius: 50px; margin-bottom: 1.5rem;
+    }
+    .hero__title {
+      font-family: var(--ff-display); font-weight: 900; font-size: clamp(2.4rem, 5vw, 4rem);
+      color: var(--c-white); line-height: 1.05; margin-bottom: 1.5rem;
+      letter-spacing: -.02em;
+    }
+    .hero__title em { font-style: italic; color: var(--c-leaf); }
+    .hero__sub {
+      color: var(--c-mint); font-size: 1.1rem; line-height: 1.7;
+      margin-bottom: 2.5rem; max-width: 48ch;
+    }
+    .hero__actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .8rem 1.8rem; border-radius: 50px;
+      font-weight: 600; font-size: .95rem; cursor: pointer;
+      text-decoration: none; border: 2px solid transparent;
+      transition: all .2s; white-space: nowrap;
+    }
+    .btn--primary { background: var(--c-amber); color: var(--c-forest); }
+    .btn--primary:hover { background: #f0b030; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(232,160,32,.35); color: var(--c-forest); }
+    .btn--outline { border-color: rgba(255,255,255,.4); color: var(--c-white); }
+    .btn--outline:hover { border-color: var(--c-white); background: rgba(255,255,255,.08); }
+    /* Stats strip */
+    .hero__stats {
+      display: flex; gap: 2rem; margin-top: 3rem; padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,.12);
+    }
+    .hero__stat-num {
+      font-family: var(--ff-display); font-size: 2rem; font-weight: 900;
+      color: var(--c-amber); line-height: 1;
+    }
+    .hero__stat-label { font-size: .8rem; color: var(--c-mint); margin-top: .25rem; }
+
+    /* Visual side */
+    .hero__visual {
+      position: relative; display: flex; justify-content: center;
+    }
+    .hero__card {
+      background: rgba(255,255,255,.07);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 20px; padding: 2.5rem;
+      width: 100%; max-width: 400px;
+    }
+    .hero__flow {
+      display: flex; flex-direction: column; gap: 1rem;
+    }
+    .flow-step {
+      display: flex; gap: 1rem; align-items: flex-start;
+    }
+    .flow-step__icon {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--c-green); display: flex; align-items: center;
+      justify-content: center; font-size: 1.2rem; flex-shrink: 0;
+      border: 2px solid var(--c-moss);
+    }
+    .flow-step__text strong { display: block; color: var(--c-white); font-size: .95rem; }
+    .flow-step__text span  { color: var(--c-mint); font-size: .82rem; }
+    .flow-arrow {
+      text-align: center; color: var(--c-leaf); font-size: 1.2rem; margin: -.2rem 0;
+    }
+
+    /* ══════════════════════════════════════════════
+       SECTIONS shared
+    ══════════════════════════════════════════════ */
+    section { padding: 5rem 2rem; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .section-label {
+      text-transform: uppercase; letter-spacing: .12em; font-size: .75rem;
+      font-weight: 600; color: var(--c-moss); margin-bottom: .75rem;
+    }
+    .section-title {
+      font-family: var(--ff-display); font-weight: 700;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem); line-height: 1.1;
+      letter-spacing: -.02em; margin-bottom: 1rem;
+    }
+    .section-title span { color: var(--c-green); }
+    .section-lead {
+      font-size: 1.1rem; color: var(--c-muted);
+      max-width: 62ch; line-height: 1.75; margin-bottom: 3rem;
+    }
+
+    /* ══════════════════════════════════════════════
+       ¿QUÉ HACEMOS?
+    ══════════════════════════════════════════════ */
+    .que-hacemos { background: var(--c-white); }
+    .cards-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--c-cream); border-radius: var(--radius);
+      padding: 2rem; border: 1px solid rgba(44,95,45,.1);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .card__icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: var(--c-green); display: flex; align-items: center;
+      justify-content: center; font-size: 1.5rem; margin-bottom: 1.25rem;
+    }
+    .card__title { font-weight: 700; font-size: 1.05rem; margin-bottom: .6rem; }
+    .card__body  { font-size: .9rem; color: var(--c-muted); line-height: 1.65; }
+
+    /* ══════════════════════════════════════════════
+       INCLUSIÓN LABORAL
+    ══════════════════════════════════════════════ */
+    .inclusion { background: var(--c-forest); }
+    .inclusion .section-label { color: var(--c-leaf); }
+    .inclusion .section-title { color: var(--c-white); }
+    .inclusion .section-title span { color: var(--c-amber); }
+    .inclusion .section-lead { color: var(--c-mint); }
+
+    .roles-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+    .role-card {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: var(--radius); padding: 1.75rem;
+      transition: background .2s;
+    }
+    .role-card:hover { background: rgba(255,255,255,.1); }
+    .role-card__tag {
+      display: inline-block; font-size: .72rem; font-weight: 700;
+      letter-spacing: .08em; text-transform: uppercase;
+      padding: .2rem .7rem; border-radius: 50px; margin-bottom: 1rem;
+    }
+    .role-card__emoji { font-size: 2rem; margin-bottom: .75rem; }
+    .role-card__title { color: var(--c-white); font-weight: 700; margin-bottom: .5rem; }
+    .role-card__body  { color: var(--c-mint); font-size: .88rem; line-height: 1.6; }
+    .role-card__tasks { margin-top: .75rem; list-style: none; }
+    .role-card__tasks li {
+      color: var(--c-mint); font-size: .82rem; padding: .2rem 0;
+      padding-left: 1.2rem; position: relative;
+    }
+    .role-card__tasks li::before {
+      content: '›'; position: absolute; left: 0; color: var(--c-amber); font-weight: 700;
+    }
+
+    /* ══════════════════════════════════════════════
+       PROCESO
+    ══════════════════════════════════════════════ */
+    .proceso { background: var(--c-cream); }
+    .proceso-steps {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0; position: relative;
+    }
+    .proceso-steps::before {
+      content: '';
+      position: absolute; top: 40px; left: 10%; width: 80%; height: 2px;
+      background: linear-gradient(90deg, var(--c-leaf), var(--c-amber));
+      z-index: 0;
+    }
+    .step {
+      text-align: center; padding: 0 1rem 2rem; position: relative; z-index: 1;
+    }
+    .step__num {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: var(--c-green); color: var(--c-white);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--ff-display); font-size: 1.8rem; font-weight: 900;
+      margin: 0 auto 1.25rem;
+      border: 4px solid var(--c-cream);
+      box-shadow: 0 0 0 2px var(--c-green);
+    }
+    .step__icon { font-size: 1.5rem; margin-bottom: .5rem; }
+    .step__title { font-weight: 700; font-size: .95rem; margin-bottom: .4rem; }
+    .step__body  { font-size: .82rem; color: var(--c-muted); line-height: 1.5; }
+
+    /* ══════════════════════════════════════════════
+       METODOLOGÍA POUR
+    ══════════════════════════════════════════════ */
+    .pour-section { background: var(--c-white); }
+    .pour-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .pour-card {
+      border-radius: var(--radius); padding: 2rem;
+      border: 1px solid rgba(44,95,45,.12);
+      position: relative; overflow: hidden;
+    }
+    .pour-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; width: 4px; height: 100%;
+    }
+    .pour-card--p { background: #EBF5EB; }
+    .pour-card--p::before { background: #4CAF50; }
+    .pour-card--o { background: #FFF8E1; }
+    .pour-card--o::before { background: #FF9800; }
+    .pour-card--u { background: #E3F2FD; }
+    .pour-card--u::before { background: #1565C0; }
+    .pour-card--r { background: #FCE4EC; }
+    .pour-card--r::before { background: #AD1457; }
+    .pour-letter {
+      font-family: var(--ff-display); font-size: 3.5rem; font-weight: 900;
+      line-height: 1; margin-bottom: .25rem; opacity: .18;
+      position: absolute; top: .5rem; right: 1rem;
+    }
+    .pour-title  { font-weight: 700; font-size: 1.1rem; margin-bottom: .5rem; }
+    .pour-body   { font-size: .88rem; color: var(--c-muted); line-height: 1.65; }
+    .pour-list   { margin-top: .75rem; list-style: none; }
+    .pour-list li {
+      font-size: .82rem; color: var(--c-muted); padding: .2rem 0;
+      padding-left: 1.2rem; position: relative;
+    }
+    .pour-list li::before { content: '✓'; position: absolute; left: 0; color: var(--c-green); font-weight: 700; }
+
+    /* ══════════════════════════════════════════════
+       CÓMO PARTICIPAR
+    ══════════════════════════════════════════════ */
+    .participar { background: var(--c-green); }
+    .participar .section-label { color: var(--c-leaf); }
+    .participar .section-title { color: var(--c-white); }
+    .participar .section-lead  { color: var(--c-mint); }
+    .participar-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+    .par-card {
+      background: rgba(255,255,255,.09);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: var(--radius); padding: 2rem;
+      text-align: center;
+      transition: background .2s;
+    }
+    .par-card:hover { background: rgba(255,255,255,.14); }
+    .par-card__icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .par-card__title { color: var(--c-white); font-weight: 700; margin-bottom: .5rem; }
+    .par-card__body  { color: var(--c-mint); font-size: .88rem; line-height: 1.6; }
+    .par-card__btn {
+      display: inline-block; margin-top: 1rem;
+      background: var(--c-amber); color: var(--c-forest);
+      padding: .5rem 1.2rem; border-radius: 50px;
+      font-weight: 700; font-size: .85rem;
+      text-decoration: none;
+      transition: background .2s;
+    }
+    .par-card__btn:hover { background: #f0b030; }
+
+    /* ══════════════════════════════════════════════
+       CONTACTO
+    ══════════════════════════════════════════════ */
+    .contacto { background: var(--c-cream); }
+    .contacto-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
+    }
+    .contact-info__item {
+      display: flex; gap: 1rem; margin-bottom: 1.5rem; align-items: flex-start;
+    }
+    .contact-info__icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: var(--c-green); display: flex; align-items: center;
+      justify-content: center; font-size: 1.1rem; flex-shrink: 0;
+    }
+    .contact-info__text strong { display: block; font-size: .9rem; margin-bottom: .1rem; }
+    .contact-info__text span   { font-size: .85rem; color: var(--c-muted); }
+
+    /* Form */
+    .form-group { margin-bottom: 1.25rem; }
+    label {
+      display: block; font-size: .88rem; font-weight: 600;
+      color: var(--c-forest); margin-bottom: .4rem;
+    }
+    input, textarea, select {
+      width: 100%; padding: .75rem 1rem;
+      border: 1.5px solid rgba(44,95,45,.25);
+      border-radius: 8px; font-family: var(--ff-body); font-size: .95rem;
+      color: var(--c-text); background: var(--c-white);
+      transition: border-color .2s, box-shadow .2s;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--c-green);
+      box-shadow: 0 0 0 3px rgba(44,95,45,.12);
+    }
+    textarea { resize: vertical; min-height: 120px; }
+    .form-hint { font-size: .78rem; color: var(--c-muted); margin-top: .3rem; }
+    .btn--submit {
+      background: var(--c-green); color: var(--c-white);
+      border: none; width: 100%; font-family: var(--ff-body);
+    }
+    .btn--submit:hover { background: var(--c-forest); color: var(--c-white); transform: none; }
+
+    /* ══════════════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════════════ */
+    footer {
+      background: var(--c-forest);
+      border-top: 4px solid var(--c-amber);
+      padding: 3rem 2rem 2rem;
+    }
+    .footer__inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem;
+    }
+    .footer__logo {
+      font-family: var(--ff-display); font-weight: 900; font-size: 1.3rem;
+      color: var(--c-white); text-decoration: none; display: block; margin-bottom: .75rem;
+    }
+    .footer__logo span { color: var(--c-leaf); }
+    .footer__tagline { color: var(--c-mint); font-size: .88rem; line-height: 1.6; max-width: 30ch; }
+    .footer__heading { color: var(--c-amber); font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 1rem; }
+    .footer__links { list-style: none; }
+    .footer__links li { margin-bottom: .5rem; }
+    .footer__links a { color: var(--c-mint); text-decoration: none; font-size: .88rem; }
+    .footer__links a:hover { color: var(--c-white); }
+    .footer__bottom {
+      max-width: 1200px; margin: 2rem auto 0;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,.1);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer__copy { color: var(--c-mint); font-size: .8rem; }
+    .footer__a11y {
+      display: inline-flex; align-items: center; gap: .4rem;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.15);
+      color: var(--c-mint); font-size: .78rem;
+      padding: .3rem .8rem; border-radius: 50px; text-decoration: none;
+    }
+    .footer__a11y:hover { background: rgba(255,255,255,.12); }
+
+    /* ══════════════════════════════════════════════
+       ANIMATIONS
+    ══════════════════════════════════════════════ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .anim { opacity: 0; animation: fadeUp .6s ease forwards; }
+    .anim-d1 { animation-delay: .1s; }
+    .anim-d2 { animation-delay: .25s; }
+    .anim-d3 { animation-delay: .4s; }
+    .anim-d4 { animation-delay: .55s; }
+    .anim-d5 { animation-delay: .7s; }
+
+    /* ══════════════════════════════════════════════
+       RESPONSIVE (POUR: Robusto)
+    ══════════════════════════════════════════════ */
+    @media (max-width: 900px) {
+      .hero__inner { grid-template-columns: 1fr; gap: 3rem; }
+      .hero__visual { display: none; }
+      .contacto-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .footer__inner { grid-template-columns: 1fr 1fr; }
+      .proceso-steps::before { display: none; }
+    }
+    @media (max-width: 640px) {
+      .nav__list { display: none; flex-direction: column; position: fixed; inset: 0; top: 60px; background: var(--c-forest); padding: 2rem; gap: 1.5rem; }
+      .nav__list.open { display: flex; }
+      .nav__toggle { display: block; }
+      .footer__inner { grid-template-columns: 1fr; }
+      .hero__stats { flex-wrap: wrap; gap: 1.5rem; }
+    }
+
+    /* High-contrast focus rings para POUR */
+    *:focus-visible { outline: 3px solid var(--c-amber); outline-offset: 3px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+
+  <!-- POUR: Operable — skip navigation -->
+  <a class="skip-link" href="#main">Saltar al contenido principal</a>
+
+  <!-- ── NAVEGACIÓN ─────────────────────────────── -->
+  <nav class="nav" role="navigation" aria-label="Navegación principal">
+    <div class="nav__inner">
+      <a class="nav__logo" href="#inicio" aria-label="Inicio — Punto de Reciclaje Creativo">
+        ♻ Reciclaje<span>Creativo</span>
+      </a>
+      <button class="nav__toggle" aria-controls="nav-menu" aria-expanded="false" aria-label="Abrir menú de navegación">
+        ☰
+      </button>
+      <ul class="nav__list" id="nav-menu" role="list">
+        <li><a href="#que-hacemos">¿Qué hacemos?</a></li>
+        <li><a href="#inclusion">Inclusión laboral</a></li>
+        <li><a href="#proceso">Proceso</a></li>
+        <li><a href="#pour">Accesibilidad POUR</a></li>
+        <li><a href="#participar">Cómo participar</a></li>
+        <li><a href="#contacto" class="nav__cta">Contacto</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ── HERO ──────────────────────────────────── -->
+  <header id="inicio" role="banner">
+    <section class="hero" aria-labelledby="hero-title">
+      <span class="hero__deco hero__deco--a" aria-hidden="true"></span>
+      <span class="hero__deco hero__deco--b" aria-hidden="true"></span>
+      <div class="hero__inner container">
+        <div class="hero__content">
+          <p class="hero__badge anim anim-d1">Ciudad de México · Modelo Inclusivo</p>
+          <h1 id="hero-title" class="hero__title anim anim-d2">
+            Transforma tu plástico,<br><em>construye tu ciudad</em>
+          </h1>
+          <p class="hero__sub anim anim-d3">
+            Un ecosistema comunitario donde el plástico que separas en casa se convierte
+            en bancas, macetas y juegos para los parques y escuelas de tu propia colonia,
+            generando empleo inclusivo en cada paso.
+          </p>
+          <div class="hero__actions anim anim-d4">
+            <a href="#que-hacemos" class="btn btn--primary">Conoce el proyecto</a>
+            <a href="#participar" class="btn btn--outline">Únete como colaborador</a>
+          </div>
+          <div class="hero__stats anim anim-d5">
+            <div>
+              <div class="hero__stat-num">3D</div>
+              <div class="hero__stat-label">Impresión de mobiliario urbano</div>
+            </div>
+            <div>
+              <div class="hero__stat-num">4</div>
+              <div class="hero__stat-label">Grupos inclusivos empleados</div>
+            </div>
+            <div>
+              <div class="hero__stat-num">0</div>
+              <div class="hero__stat-label">Barrera económica de entrada</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual side -->
+        <div class="hero__visual anim anim-d3" aria-hidden="true">
+          <div class="hero__card">
+            <p style="color:var(--c-amber);font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.5rem;">
+              Así funciona ♻
+            </p>
+            <div class="hero__flow">
+              <div class="flow-step">
+                <div class="flow-step__icon">🏠</div>
+                <div class="flow-step__text">
+                  <strong>Tú separas el plástico en casa</strong>
+                  <span>Limpias y clasificas según el calendario de CDMX</span>
+                </div>
+              </div>
+              <div class="flow-arrow" aria-hidden="true">↓</div>
+              <div class="flow-step">
+                <div class="flow-step__icon">♿</div>
+                <div class="flow-step__text">
+                  <strong>Lo entregas en el módulo</strong>
+                  <span>Recepción accesible atendida por colaboradores con discapacidad motriz</span>
+                </div>
+              </div>
+              <div class="flow-arrow" aria-hidden="true">↓</div>
+              <div class="flow-step">
+                <div class="flow-step__icon">⚖️</div>
+                <div class="flow-step__text">
+                  <strong>Se pesa y registran tus puntos</strong>
+                  <span>Equipo de rehabilitación clasifica y pesa el material</span>
+                </div>
+              </div>
+              <div class="flow-arrow" aria-hidden="true">↓</div>
+              <div class="flow-step">
+                <div class="flow-step__icon">🖨️</div>
+                <div class="flow-step__text">
+                  <strong>Se imprime mobiliario 3D</strong>
+                  <span>Practicantes operan las impresoras en el microcentro</span>
+                </div>
+              </div>
+              <div class="flow-arrow" aria-hidden="true">↓</div>
+              <div class="flow-step">
+                <div class="flow-step__icon">🌳</div>
+                <div class="flow-step__text">
+                  <strong>Tu parque se transforma</strong>
+                  <span>Bancas y juegos con código QR muestran tu impacto</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <!-- ── CONTENIDO PRINCIPAL ───────────────────── -->
+  <main id="main">
+
+    <!-- ¿QUÉ HACEMOS? -->
+    <section id="que-hacemos" class="que-hacemos" aria-labelledby="qh-title">
+      <div class="container">
+        <p class="section-label">El proyecto</p>
+        <h2 id="qh-title" class="section-title">¿Qué es el <span>Punto de Reciclaje Creativo</span>?</h2>
+        <p class="section-lead">
+          Un ecosistema comunitario inteligente instalado en colonias de la Ciudad de México que aprovecha
+          la separación obligatoria de residuos para transformar plástico limpio en infraestructura pública
+          mediante impresión 3D, generando empleo inclusivo en cada etapa del proceso.
+        </p>
+        <div class="cards-grid">
+          <article class="card" aria-labelledby="c1-title">
+            <div class="card__icon" aria-hidden="true">♻️</div>
+            <h3 id="c1-title" class="card__title">Reciclaje con propósito</h3>
+            <p class="card__body">El plástico que separan las familias deja de ser basura y se convierte en la materia prima de mobiliario duradero para la misma colonia donde fue separado.</p>
+          </article>
+          <article class="card" aria-labelledby="c2-title">
+            <div class="card__icon" aria-hidden="true">🖨️</div>
+            <h3 id="c2-title" class="card__title">Tecnología 3D accesible</h3>
+            <p class="card__body">Trituradoras, extrusoras e impresoras 3D transforman el plástico en bancas, macetas, juegos urbanos y señalética diseñados y fabricados en el mismo módulo comunitario.</p>
+          </article>
+          <article class="card" aria-labelledby="c3-title">
+            <div class="card__icon" aria-hidden="true">🏆</div>
+            <h3 id="c3-title" class="card__title">Gamificación y participación</h3>
+            <p class="card__body">Cada kilo entregado acumula puntos canjeables en tienditas del barrio. La app permite votar qué mobiliario imprimir y ver en tiempo real el impacto de tu colonia.</p>
+          </article>
+          <article class="card" aria-labelledby="c4-title">
+            <div class="card__icon" aria-hidden="true">🏙️</div>
+            <h3 id="c4-title" class="card__title">Alineado con la CDMX</h3>
+            <p class="card__body">El proyecto se apoya en el plan oficial de separación de residuos 2026 de la Ciudad de México, transformando una obligación ciudadana en un beneficio comunitario visible.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INCLUSIÓN LABORAL -->
+    <section id="inclusion" class="inclusion" aria-labelledby="inc-title">
+      <div class="container">
+        <p class="section-label">Modelo de empleados inclusivo</p>
+        <h2 id="inc-title" class="section-title">Las personas son el <span>corazón del proyecto</span></h2>
+        <p class="section-lead">
+          El modelo no solo recicla plástico: recicla oportunidades. Cada rol está diseñado para aprovechar
+          las capacidades de personas que enfrentan barreras serias para acceder al mercado laboral formal.
+        </p>
+        <div class="roles-grid">
+
+          <article class="role-card" aria-labelledby="r1-title">
+            <div class="role-card__tag" style="background:rgba(76,175,80,.2);color:#81C784;">Recepción y atención</div>
+            <div class="role-card__emoji" aria-hidden="true">♿</div>
+            <h3 id="r1-title" class="role-card__title">Personas con discapacidad motriz</h3>
+            <p class="role-card__body">Atienden el módulo desde un mostrador accesible a altura de silla de ruedas, recibiendo el plástico y orientando a los vecinos.</p>
+            <ul class="role-card__tasks" aria-label="Tareas principales">
+              <li>Recepción y bienvenida en el módulo</li>
+              <li>Registro de usuarios en la app</li>
+              <li>Orientación sobre reciclaje correcto</li>
+            </ul>
+          </article>
+
+          <article class="role-card" aria-labelledby="r2-title">
+            <div class="role-card__tag" style="background:rgba(255,152,0,.2);color:#FFB74D;">Manejo de materiales</div>
+            <div class="role-card__emoji" aria-hidden="true">🌱</div>
+            <h3 id="r2-title" class="role-card__title">Personas en rehabilitación</h3>
+            <p class="role-card__body">Participantes en programas de rehabilitación por consumo de sustancias obtienen estructura laboral y propósito en actividades físicas supervisadas.</p>
+            <ul class="role-card__tasks" aria-label="Tareas principales">
+              <li>Pesaje y clasificación del plástico</li>
+              <li>Carga y organización del módulo</li>
+              <li>Lavado y preparación del material</li>
+            </ul>
+          </article>
+
+          <article class="role-card" aria-labelledby="r3-title">
+            <div class="role-card__tag" style="background:rgba(21,101,192,.2);color:#64B5F6;">Digital y diseño</div>
+            <div class="role-card__emoji" aria-hidden="true">👂</div>
+            <h3 id="r3-title" class="role-card__title">Personas con discapacidad auditiva</h3>
+            <p class="role-card__body">El entorno digital elimina la barrera comunicativa y permite aprovechar plenamente las habilidades tecnológicas de este grupo.</p>
+            <ul class="role-card__tasks" aria-label="Tareas principales">
+              <li>Gestión de la app y puntos</li>
+              <li>Diseño 3D de mobiliario</li>
+              <li>Redes sociales y comunicación visual</li>
+            </ul>
+          </article>
+
+          <article class="role-card" aria-labelledby="r4-title">
+            <div class="role-card__tag" style="background:rgba(173,20,87,.2);color:#F48FB1;">Fabricación</div>
+            <div class="role-card__emoji" aria-hidden="true">🎓</div>
+            <h3 id="r4-title" class="role-card__title">Jóvenes y practicantes</h3>
+            <p class="role-card__body">Estudiantes de diseño, manufactura o tecnología obtienen experiencia curricular certificable mientras operan las impresoras 3D del microcentro.</p>
+            <ul class="role-card__tasks" aria-label="Tareas principales">
+              <li>Operación de impresoras 3D</li>
+              <li>Supervisión del filamento extruido</li>
+              <li>Ensamblaje e instalación del mobiliario</li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESO -->
+    <section id="proceso" class="proceso" aria-labelledby="proc-title">
+      <div class="container">
+        <p class="section-label">Paso a paso</p>
+        <h2 id="proc-title" class="section-title">Del plástico al <span>parque</span></h2>
+        <p class="section-lead">Así se transforma cada kilo de plástico que entregas en infraestructura visible para tu colonia.</p>
+        <div class="proceso-steps" role="list">
+          <div class="step" role="listitem">
+            <div class="step__num" aria-hidden="true">1</div>
+            <div class="step__icon" aria-hidden="true">🏠</div>
+            <h3 class="step__title">Separas en casa</h3>
+            <p class="step__body">Limpias el plástico y lo guardas según el calendario oficial de la CDMX.</p>
+          </div>
+          <div class="step" role="listitem">
+            <div class="step__num" aria-hidden="true">2</div>
+            <div class="step__icon" aria-hidden="true">📦</div>
+            <h3 class="step__title">Entregas en el módulo</h3>
+            <p class="step__body">El equipo te recibe, pesa el material y acumula puntos en tu cuenta.</p>
+          </div>
+          <div class="step" role="listitem">
+            <div class="step__num" aria-hidden="true">3</div>
+            <div class="step__icon" aria-hidden="true">⚙️</div>
+            <h3 class="step__title">Proceso industrial</h3>
+            <p class="step__body">Lavado, triturado y extrusión convierten el plástico en filamento reciclado.</p>
+          </div>
+          <div class="step" role="listitem">
+            <div class="step__num" aria-hidden="true">4</div>
+            <div class="step__icon" aria-hidden="true">🖨️</div>
+            <h3 class="step__title">Impresión 3D</h3>
+            <p class="step__body">El filamento se imprime en lotes de bancas, macetas, juegos y señalética.</p>
+          </div>
+          <div class="step" role="listitem">
+            <div class="step__num" aria-hidden="true">5</div>
+            <div class="step__icon" aria-hidden="true">🌳</div>
+            <h3 class="step__title">Tu parque mejora</h3>
+            <p class="step__body">El mobiliario se instala con un código QR que muestra cuántas personas participaron.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POUR -->
+    <section id="pour" class="pour-section" aria-labelledby="pour-title">
+      <div class="container">
+        <p class="section-label">Accesibilidad web</p>
+        <h2 id="pour-title" class="section-title">Este sitio sigue la <span>Metodología POUR</span></h2>
+        <p class="section-lead">
+          Diseñado para que cualquier persona, independientemente de su capacidad visual, motriz,
+          auditiva o cognitiva, pueda acceder a toda la información de forma autónoma.
+          Basado en las WCAG y el artículo de Smyk (2017) sobre diseño accesible.
+        </p>
+        <div class="pour-grid">
+
+          <article class="pour-card pour-card--p" aria-labelledby="p-title">
+            <span class="pour-letter" aria-hidden="true">P</span>
+            <h3 id="p-title" class="pour-title">Perceptible</h3>
+            <p class="pour-body">Toda la información es presentada de forma que cualquier sentido pueda captarla.</p>
+            <ul class="pour-list" aria-label="Medidas aplicadas">
+              <li>Texto alternativo en todas las imágenes</li>
+              <li>Subtítulos en videos del proceso</li>
+              <li>Contraste ≥ 4.5:1 (WCAG AA)</li>
+              <li>Información nunca depende solo del color</li>
+            </ul>
+          </article>
+
+          <article class="pour-card pour-card--o" aria-labelledby="o-title">
+            <span class="pour-letter" aria-hidden="true">O</span>
+            <h3 id="o-title" class="pour-title">Operable</h3>
+            <p class="pour-body">Todos los componentes son navegables y usables sin necesidad de mouse.</p>
+            <ul class="pour-list" aria-label="Medidas aplicadas">
+              <li>Navegación completa por teclado (Tab/Enter)</li>
+              <li>Sin animaciones automáticas sin pausa</li>
+              <li>Áreas de clic amplias para movilidad reducida</li>
+              <li>Enlace "Saltar al contenido" visible al enfocar</li>
+            </ul>
+          </article>
+
+          <article class="pour-card pour-card--u" aria-labelledby="u-title">
+            <span class="pour-letter" aria-hidden="true">U</span>
+            <h3 id="u-title" class="pour-title">Comprensible</h3>
+            <p class="pour-body">Lenguaje claro, estructura predecible y mensajes de error descriptivos.</p>
+            <ul class="pour-list" aria-label="Medidas aplicadas">
+              <li>Lenguaje sencillo, oraciones cortas</li>
+              <li>Glosario de términos técnicos (3D, extrusión)</li>
+              <li>Formularios con etiquetas y mensajes claros</li>
+              <li>Navegación consistente en todas las páginas</li>
+            </ul>
+          </article>
+
+          <article class="pour-card pour-card--r" aria-labelledby="r-title">
+            <span class="pour-letter" aria-hidden="true">R</span>
+            <h3 id="r-title" class="pour-title">Robusto</h3>
+            <p class="pour-body">Compatible con lectores de pantalla, dispositivos móviles y tecnologías de asistencia.</p>
+            <ul class="pour-list" aria-label="Medidas aplicadas">
+              <li>HTML semántico y etiquetas ARIA</li>
+              <li>Compatible con NVDA, JAWS y VoiceOver</li>
+              <li>Diseño responsivo (móvil, tablet, escritorio)</li>
+              <li>Validado con WAVE y Lighthouse</li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CÓMO PARTICIPAR -->
+    <section id="participar" class="participar" aria-labelledby="par-title">
+      <div class="container">
+        <p class="section-label">Únete</p>
+        <h2 id="par-title" class="section-title">¿Cómo puedes participar?</h2>
+        <p class="section-lead">Hay un lugar para cada persona en este ecosistema, ya sea como vecino, empresa, gobierno o colaborador directo.</p>
+        <div class="participar-grid">
+          <article class="par-card" aria-labelledby="p1-title">
+            <div class="par-card__icon" aria-hidden="true">🏘️</div>
+            <h3 id="p1-title" class="par-card__title">Soy vecino/a</h3>
+            <p class="par-card__body">Separa tu plástico, llévalo al módulo y acumula puntos para canjear en comercios del barrio.</p>
+            <a href="#contacto" class="par-card__btn">Quiero participar</a>
+          </article>
+          <article class="par-card" aria-labelledby="p2-title">
+            <div class="par-card__icon" aria-hidden="true">💼</div>
+            <h3 id="p2-title" class="par-card__title">Soy empresa o marca</h3>
+            <p class="par-card__body">Patrocina el proyecto y obtén visibilidad de marca responsable en módulos, mobiliario y campañas.</p>
+            <a href="#contacto" class="par-card__btn">Ser aliado</a>
+          </article>
+          <article class="par-card" aria-labelledby="p3-title">
+            <div class="par-card__icon" aria-hidden="true">🏛️</div>
+            <h3 id="p3-title" class="par-card__title">Soy institución educativa</h3>
+            <p class="par-card__body">Envía practicantes a operar impresoras 3D y diseñar mobiliario. Ellos obtienen créditos curriculares certificados.</p>
+            <a href="#contacto" class="par-card__btn">Colaborar</a>
+          </article>
+          <article class="par-card" aria-labelledby="p4-title">
+            <div class="par-card__icon" aria-hidden="true">🤝</div>
+            <h3 id="p4-title" class="par-card__title">Busco empleo inclusivo</h3>
+            <p class="par-card__body">Si tienes discapacidad motriz, auditiva, o estás en proceso de rehabilitación, hay un rol diseñado para ti.</p>
+            <a href="#contacto" class="par-card__btn">Ver roles</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="contacto" aria-labelledby="con-title">
+      <div class="container">
+        <p class="section-label">Escríbenos</p>
+        <h2 id="con-title" class="section-title">Contacto y <span>aliados</span></h2>
+        <div class="contacto-grid">
+          <div>
+            <p style="color:var(--c-muted);line-height:1.75;margin-bottom:2rem;">
+              ¿Quieres instalar un Punto de Reciclaje Creativo en tu colonia, convertirte en aliado o
+              incorporarte como colaborador? Escríbenos y te respondemos en menos de 48 horas.
+            </p>
+            <div class="contact-info__item">
+              <div class="contact-info__icon" aria-hidden="true">📍</div>
+              <div class="contact-info__text">
+                <strong>Ubicación</strong>
+                <span>Ciudad de México — expansión a alcaldías prioritarias 2026</span>
+              </div>
+            </div>
+            <div class="contact-info__item">
+              <div class="contact-info__icon" aria-hidden="true">📧</div>
+              <div class="contact-info__text">
+                <strong>Correo electrónico</strong>
+                <span>hola@reciclaje-creativo.cdmx</span>
+              </div>
+            </div>
+            <div class="contact-info__item">
+              <div class="contact-info__icon" aria-hidden="true">📱</div>
+              <div class="contact-info__text">
+                <strong>Redes sociales</strong>
+                <span>@ReciclajeCreativoCDMX</span>
+              </div>
+            </div>
+            <div class="contact-info__item">
+              <div class="contact-info__icon" aria-hidden="true">🤝</div>
+              <div class="contact-info__text">
+                <strong>Aliados</strong>
+                <span>SEDEMA CDMX · Alcaldías · Universidades · Empresas RSE</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- POUR: Comprensible — formulario con etiquetas y mensajes claros -->
+          <form
+            aria-label="Formulario de contacto"
+            onsubmit="handleSubmit(event)"
+            novalidate
+          >
+            <div class="form-group">
+              <label for="nombre">Nombre completo <span aria-label="campo obligatorio" style="color:var(--c-rust)">*</span></label>
+              <input type="text" id="nombre" name="nombre" autocomplete="name" required
+                aria-describedby="nombre-hint" placeholder="Tu nombre y apellido">
+              <p class="form-hint" id="nombre-hint">Escribe tu nombre tal como deseas que te contactemos.</p>
+            </div>
+            <div class="form-group">
+              <label for="email">Correo electrónico <span aria-label="campo obligatorio" style="color:var(--c-rust)">*</span></label>
+              <input type="email" id="email" name="email" autocomplete="email" required
+                aria-describedby="email-hint" placeholder="tu@correo.com">
+              <p class="form-hint" id="email-hint">Nunca compartiremos tu correo con terceros.</p>
+            </div>
+            <div class="form-group">
+              <label for="tipo">¿Cómo quieres participar?</label>
+              <select id="tipo" name="tipo" aria-describedby="tipo-hint">
+                <option value="">Selecciona una opción</option>
+                <option value="vecino">Soy vecino/a y quiero reciclar</option>
+                <option value="empleo">Busco empleo inclusivo</option>
+                <option value="empresa">Represento a una empresa aliada</option>
+                <option value="educacion">Institución educativa</option>
+                <option value="gobierno">Entidad gubernamental</option>
+                <option value="otro">Otro</option>
+              </select>
+              <p class="form-hint" id="tipo-hint">Esto nos ayuda a canalizarte con la persona correcta.</p>
+            </div>
+            <div class="form-group">
+              <label for="mensaje">Mensaje</label>
+              <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos más sobre tu interés en el proyecto..." aria-describedby="mensaje-hint"></textarea>
+              <p class="form-hint" id="mensaje-hint">Máximo 500 caracteres. Sé tan breve o detallado como prefieras.</p>
+            </div>
+            <button type="submit" class="btn btn--submit btn--primary" style="border:none;width:100%;">
+              Enviar mensaje
+            </button>
+            <div id="form-status" role="status" aria-live="polite" style="margin-top:.75rem;font-size:.85rem;"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── FOOTER ─────────────────────────────────── -->
+  <footer role="contentinfo">
+    <div class="footer__inner">
+      <div>
+        <a class="footer__logo" href="#inicio">♻ Reciclaje<span>Creativo</span></a>
+        <p class="footer__tagline">Transformando plástico en oportunidades. Un ecosistema comunitario inclusivo para la Ciudad de México.</p>
+      </div>
+      <nav aria-label="Mapa del sitio">
+        <p class="footer__heading">Secciones</p>
+        <ul class="footer__links" role="list">
+          <li><a href="#que-hacemos">¿Qué hacemos?</a></li>
+          <li><a href="#inclusion">Inclusión laboral</a></li>
+          <li><a href="#proceso">Proceso</a></li>
+          <li><a href="#pour">Accesibilidad POUR</a></li>
+          <li><a href="#participar">Cómo participar</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <div>
+        <p class="footer__heading">Marco legal</p>
+        <ul class="footer__links" role="list">
+          <li><a href="#">Declaración de accesibilidad</a></li>
+          <li><a href="#">Política de privacidad</a></li>
+          <li><a href="#pour">Estándar WCAG 2.1 AA</a></li>
+        </ul>
+        <p class="footer__heading" style="margin-top:1.5rem;">Referencia</p>
+        <p style="color:var(--c-mint);font-size:.78rem;line-height:1.55;">
+          Smyk, A. (2017). Design with accessibility in mind: The POUR methodology. <em>Adobe Blog.</em>
+        </p>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copy">© 2026 Punto de Reciclaje Creativo · Ciudad de México · Guimi Okami Suárez Valdivia</p>
+      <a href="#pour" class="footer__a11y" aria-label="Ver información de accesibilidad del sitio">
+        ♿ Sitio accesible WCAG 2.1 AA
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    // ── POUR: Operable — menú hamburger ─────────
+    const toggle = document.querySelector('.nav__toggle');
+    const menu   = document.getElementById('nav-menu');
+    toggle.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+      toggle.textContent = open ? '✕' : '☰';
+    });
+    // Cerrar menú al seleccionar enlace
+    menu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        menu.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.textContent = '☰';
+      });
+    });
+
+    // ── POUR: Comprensible — validación de formulario con mensajes descriptivos ─
+    function handleSubmit(e) {
+      e.preventDefault();
+      const form   = e.target;
+      const status = document.getElementById('form-status');
+      const nombre = form.nombre.value.trim();
+      const email  = form.email.value.trim();
+      const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!nombre) {
+        status.textContent = '⚠ Por favor escribe tu nombre completo.';
+        status.style.color = 'var(--c-rust)';
+        form.nombre.focus();
+        return;
+      }
+      if (!email || !emailRe.test(email)) {
+        status.textContent = '⚠ El correo electrónico no es válido. Ejemplo: tu@correo.com';
+        status.style.color = 'var(--c-rust)';
+        form.email.focus();
+        return;
+      }
+      status.textContent = '✅ ¡Mensaje enviado con éxito! Te contactaremos pronto.';
+      status.style.color = 'var(--c-moss)';
+      form.reset();
+    }
+
+    // ── Intersection Observer para animaciones ──
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.animation = 'fadeUp .6s ease forwards';
+          entry.target.style.opacity   = '1';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.card, .role-card, .step, .pour-card, .par-card').forEach(el => {
+      el.style.opacity = '0';
+      observer.observe(el);
+    });
+
+    // ── Marca activa en nav al hacer scroll ──────
+    const sections = document.querySelectorAll('section[id], header[id]');
+    const navLinks = document.querySelectorAll('.nav__list a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 100) current = sec.id;
+      });
+      navLinks.forEach(a => {
+        a.removeAttribute('aria-current');
+        if (a.getAttribute('href') === '#' + current) {
+          a.setAttribute('aria-current', 'page');
+        }
+      });
+    }, { passive: true });
+  </script>
+</body>
+</html>

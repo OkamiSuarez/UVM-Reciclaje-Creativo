@@ -1,0 +1,25 @@
+{
+  "folders": [
+    {
+      "path": "."
+    }
+  ],
+  "settings": {
+    "editor.formatOnSave": true,
+    "editor.tabSize": 2,
+    "files.autoSave": "onFocusChange",
+    "liveServer.settings.donotShowInfoMsg": true,
+    "liveServer.settings.port": 5500,
+    "[html]": {
+      "editor.defaultFormatter": "vscode.html-language-features"
+    }
+  },
+  "extensions": {
+    "recommendations": [
+      "ritwickdey.LiveServer",
+      "formulahendry.auto-rename-tag",
+      "ms-vscode.vscode-github-actions",
+      "github.vscode-pull-request-github"
+    ]
+  }
+}
